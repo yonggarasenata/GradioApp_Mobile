@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Gradio Learning Hub",
+    "slug": "p916d2694bbdc4cbaabffc96dfce28ca9",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p916d2694bbdc4cbaabffc96dfce28ca9",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.gradiolearninghub.ntb7wv"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.gradiolearninghub.ntb7wv"
+    }
+  }
+}
