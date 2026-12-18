@@ -12,7 +12,7 @@ import { useToast } from "@/components/ui/Toast";
 import { useAuth } from "@/lib/auth";
 import { enroll, enrolledSubjects, refreshOverview, useOverview } from "@/lib/data";
 import { readable } from "@/lib/layout";
-import { formatDuration, levelName, overallPercent, studySeries, type ChartRange } from "@/lib/progress";
+import { formatDuration, overallPercent, studySeries, type ChartRange } from "@/lib/progress";
 import { useThemeColors } from "@/lib/theme";
 
 export default function Home() {
@@ -80,11 +80,8 @@ export default function Home() {
 
       {resume ? (
         <View className="mx-margin mt-inset rounded-hero bg-hero p-margin" style={{ boxShadow: c.shadow }}>
-          <Text className="text-[13px] font-semibold text-hero-muted">
-            {resume.subject.name} · {levelName(resume.enrollment.current_level_no)}
-          </Text>
-          <Text className="mb-inset mt-inline text-[22px] font-bold text-hero-foreground">
-            {resume.next ? resume.next.title : resume.current?.exam_eligible && !resume.current.exam_passed ? "Final examination is ready" : "Review your subject"}
+          <Text accessibilityRole="header" className="mb-inset text-[28px] font-bold text-hero-foreground" style={{ letterSpacing: -0.4 }}>
+            Gradio
           </Text>
           <LevelTrail current={resume.enrollment.current_level_no} onHero size={30} />
           <AccentButton
