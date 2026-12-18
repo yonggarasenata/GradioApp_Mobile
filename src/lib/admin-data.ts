@@ -26,6 +26,18 @@ async function run<T>(query: PromiseLike<{ data: T; error: { message: string } |
   return data;
 }
 
+/** Like run, for queries that must return rows: a missing result is an error, not null. */
+async function need<T>(query: PromiseLike<{ data: T; error: { message: string } | null }>): Promise<NonNullable<T>> {
+  const data = await run(query);
+  if (data === null || data === undefined) throw new Error("Nothing was returned. Please try again.");
+  return data;
+}
+
+/** Saves the order of a list of modules or lessons as shown on screen. */
+export async function reorder(table: "modules" | "lessons", ids: string[]): Promise<void> {
+  await Promise.all(ids.map((id, index) => run(supabase.from(table).update({ sort_order: index }).eq("id", id))));
+}
+
 export function slugify(name: string): string {
   return name
     .toLowerCase()
@@ -82,13 +94,13 @@ export async function getOverview() {
 }
 
 export function listSubjects(): Promise<Subject[]> {
-  return run(supabase.from("subjects").select("*").order("sort_order").order("name"));
+  return need(supabase.from("subjects").select("*").order("sort_order").order("name"));
 }
 
 export function saveSubject(id: string | null, values: TablesInsert<"subjects">): Promise<Subject> {
   return id
-    ? run(supabase.from("subjects").update(values).eq("id", id).select().single())
-    : run(supabase.from("subjects").insert(values).select().single());
+    ? need(supabase.from("subjects").update(values).eq("id", id).select().single())
+    : need(supabase.from("subjects").insert(values).select().single());
 }
 
 export async function deleteRow(table: "subjects" | "modules" | "lessons" | "quizzes" | "questions", id: string): Promise<void> {
@@ -98,9 +110,9 @@ export async function deleteRow(table: "subjects" | "modules" | "lessons" | "qui
 export async function getSubjectTree(subjectId: string) {
   const [subject, levels, modules, lessons, exams] = await Promise.all([
     run(supabase.from("subjects").select("*").eq("id", subjectId).maybeSingle()),
-    run(supabase.from("levels").select("*").eq("subject_id", subjectId).order("level_no")),
-    run(supabase.from("modules").select("*").eq("subject_id", subjectId).order("sort_order").order("created_at")),
-    run(
+    need(supabase.from("levels").select("*").eq("subject_id", subjectId).order("level_no")),
+    need(supabase.from("modules").select("*").eq("subject_id", subjectId).order("sort_order").order("created_at")),
+    need(
       supabase
         .from("lessons")
         .select("*, quizzes(*, questions(count)), modules!inner(subject_id)")
@@ -108,7 +120,7 @@ export async function getSubjectTree(subjectId: string) {
         .order("sort_order")
         .order("created_at"),
     ),
-    run(supabase.from("exams").select("*, questions(count), levels!inner(subject_id)").eq("levels.subject_id", subjectId)),
+    need(supabase.from("exams").select("*, questions(count), levels!inner(subject_id)").eq("levels.subject_id", subjectId)),
   ]);
   type CountRows = { count: number }[] | null;
   const total = (rows: CountRows) => rows?.[0]?.count ?? 0;
@@ -139,22 +151,14 @@ export async function updateExam(id: string, values: TablesUpdate<"exams">): Pro
 
 export function saveModule(id: string | null, values: TablesInsert<"modules">): Promise<Module> {
   return id
-    ? run(supabase.from("modules").update(values).eq("id", id).select().single())
-    : run(supabase.from("modules").insert(values).select().single());
+    ? need(supabase.from("modules").update(values).eq("id", id).select().single())
+    : need(supabase.from("modules").insert(values).select().single());
 }
 
 export function saveLesson(id: string | null, values: TablesInsert<"lessons">): Promise<Tables<"lessons">> {
   return id
-    ? run(supabase.from("lessons").update(values).eq("id", id).select().single())
-    : run(supabase.from("lessons").insert(values).select().single());
-}
-
-/** Swaps the order of two neighbours in a list of modules or lessons. */
-export async function swapOrder(table: "modules" | "lessons", a: { id: string }, b: { id: string }, indexA: number, indexB: number) {
-  await Promise.all([
-    run(supabase.from(table).update({ sort_order: indexB }).eq("id", a.id)),
-    run(supabase.from(table).update({ sort_order: indexA }).eq("id", b.id)),
-  ]);
+    ? need(supabase.from("lessons").update(values).eq("id", id).select().single())
+    : need(supabase.from("lessons").insert(values).select().single());
 }
 
 export function getQuiz(lessonId: string): Promise<Quiz | null> {
@@ -162,7 +166,7 @@ export function getQuiz(lessonId: string): Promise<Quiz | null> {
 }
 
 export function createQuiz(lessonId: string, title: string, status: Status): Promise<Quiz> {
-  return run(supabase.from("quizzes").insert({ lesson_id: lessonId, title, status }).select().single());
+  return need(supabase.from("quizzes").insert({ lesson_id: lessonId, title, status }).select().single());
 }
 
 export async function updateQuiz(id: string, values: TablesUpdate<"quizzes">): Promise<void> {
@@ -173,7 +177,7 @@ export type QuestionParent = { quizId: string } | { examId: string };
 
 export async function listQuestions(parent: QuestionParent): Promise<Question[]> {
   const base = supabase.from("questions").select("*, question_keys(correct_option_id, explanation)");
-  const rows = await run(("quizId" in parent ? base.eq("quiz_id", parent.quizId) : base.eq("exam_id", parent.examId)).order("sort_order").order("created_at"));
+  const rows = await need(("quizId" in parent ? base.eq("quiz_id", parent.quizId) : base.eq("exam_id", parent.examId)).order("sort_order").order("created_at"));
   type Key = { correct_option_id: string; explanation: string };
   type Raw = Tables<"questions"> & { question_keys: Key | Key[] | null };
   return (rows as unknown as Raw[]).map(({ question_keys, options, ...q }) => {
@@ -195,7 +199,7 @@ export async function addQuestion(parent: QuestionParent, kind: Enums<"question_
           { id: "a", text: "First answer" },
           { id: "b", text: "Second answer" },
         ];
-  const row = await run(
+  const row = await need(
     supabase
       .from("questions")
       .insert({

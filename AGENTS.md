@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Gradio architecture
+- All learning rules (progression, exam gating, points, bonus unlocks) run in Postgres functions with row-level security on the connected Supabase project, so neither client can bypass them.
+- Answer keys live in an admin-only table; students receive correct answers only in the result of a submit function.
+- `expo/` is the student app and `src/` is the Admin Dashboard website; the admin site talks to Supabase from the browser under admin RLS policies, so its pages gate on the session client-side (`useAdmin`) rather than in `beforeLoad`.
