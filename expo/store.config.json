@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Gradio: Study Grades 10-12",
+        "subtitle": "Lessons, quizzes and exams",
+        "description": "Climb from Grade 10 to university, one level at a time.\n\nGradio gives you a clear path through your school subjects. Create an account, tell us your grade, pick three subjects to start with, and you begin at the level that matches where you are.\n\nEach subject is split into modules and lessons. Every lesson lists its learning objectives, offers supplementary materials, and ends with a quiz so you can check what you understood.\n\nWhen you are ready, take an examination and review your previous attempts to see how far you have come.\n\nStay motivated as you learn:\n- Earn points for your work\n- Track your current level in every subject\n- See where you stand on the leaderboard\n- Follow your daily learning time from the home screen\n\nBrowse the course catalog, search by subject, and filter across four levels that span Grade 10 to university. Manage your name, grade and password from your profile whenever you need to.\n\nDownload Gradio and take your next step up.",
+        "keywords": [
+          "university",
+          "school",
+          "courses",
+          "learn",
+          "progress",
+          "points",
+          "leaderboard",
+          "levels",
+          "modules",
+          "student"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Gradio: Learn Grade 10 to Uni",
+        "shortDescription": "Subjects, lessons, quizzes and exams that take you from Grade 10 to university.",
+        "fullDescription": "Gradio is a study app built around levels. You start at the level of your current grade and climb toward university, one step at a time.\n\nGetting started is quick. Create an account, share your grade, and choose three subjects to begin with. Your home screen then brings together your subjects, your daily learning time and the lessons waiting for you.\n\nEach subject is organized into modules and lessons. A lesson opens with clear learning objectives, adds supplementary materials for extra support, and finishes with a quiz so you can test what you just learned. Enroll in a subject to open its lessons.\n\nExaminations let you check your readiness, and the app keeps your previous attempts so you can compare results and see improvement over time.\n\nProgress is easy to follow. The progress tab shows your current level, your points, your recent points and how each subject is going. A leaderboard adds friendly competition and gives you a reason to keep going.\n\nThe course catalog covers four levels, from Grade 10 up to university. Search for a topic, apply filters, and enroll in whatever you want to learn next.\n\nYour profile lets you edit your name, update your grade and change your password whenever you like.\n\nWhether you are revising for school or planning ahead for university, this learning path keeps every lesson, quiz and exam in one place."
+      }
+    }
+  }
+}
