@@ -2,41 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. iOS system colors, with the
-   accents from Apple's increased-contrast set and a darker light muted text so every pairing clears 4.5:1. */
+/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. Gradio: military green, olive and warm yellow on a neutral ground. */
 @layer base {
   :root {
-    --background: 242 242 247;
-    --foreground: 0 0 0;
+    --background: 246 247 244;
+    --foreground: 26 32 20;
     --card: 255 255 255;
-    --card-foreground: 0 0 0;
-    --primary: 0 64 221;
+    --card-foreground: 26 32 20;
+    --primary: 63 74 34;
     --primary-foreground: 255 255 255;
-    --secondary: 229 229 234;
-    --secondary-foreground: 0 0 0;
-    --muted: 229 229 234;
-    --muted-foreground: 92 92 97;
-    --destructive: 215 0 21;
+    --secondary: 233 236 227;
+    --secondary-foreground: 26 32 20;
+    --muted: 236 238 232;
+    --muted-foreground: 91 99 80;
+    --destructive: 179 38 30;
     --destructive-foreground: 255 255 255;
-    --border: 231 231 232;
-    --input: 229 229 234;
+    --border: 225 228 219;
+    --input: 236 238 232;
+    --olive: 110 123 60;
+    --accent: 232 179 58;
+    --accent-foreground: 42 36 8;
+    --hero: 63 74 34;
+    --hero-foreground: 255 255 255;
+    --hero-muted: 214 221 190;
   }
 
   .dark:root {
-    --background: 0 0 0;
-    --foreground: 255 255 255;
-    --card: 28 28 30;
-    --card-foreground: 255 255 255;
-    --primary: 64 156 255;
-    --primary-foreground: 0 0 0;
-    --secondary: 44 44 46;
-    --secondary-foreground: 255 255 255;
-    --muted: 44 44 46;
-    --muted-foreground: 152 152 157;
-    --destructive: 255 69 58;
-    --destructive-foreground: 0 0 0;
-    --border: 56 56 58;
-    --input: 44 44 46;
+    --background: 16 20 12;
+    --foreground: 241 244 234;
+    --card: 26 32 19;
+    --card-foreground: 241 244 234;
+    --primary: 169 184 107;
+    --primary-foreground: 20 26 10;
+    --secondary: 37 44 27;
+    --secondary-foreground: 241 244 234;
+    --muted: 37 44 27;
+    --muted-foreground: 163 171 148;
+    --destructive: 255 107 94;
+    --destructive-foreground: 26 10 8;
+    --border: 45 53 34;
+    --input: 37 44 27;
+    --olive: 142 156 85;
+    --accent: 240 196 84;
+    --accent-foreground: 35 28 5;
+    --hero: 44 54 24;
+    --hero-foreground: 241 244 234;
+    --hero-muted: 190 199 165;
   }
 }
 
