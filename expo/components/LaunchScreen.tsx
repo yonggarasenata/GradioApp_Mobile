@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { useEffect, useState } from "react";
-import { StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
 import Animated, { FadeOut } from "react-native-reanimated";
 
 import { useAuth } from "@/lib/auth";
@@ -25,16 +25,17 @@ export function LaunchScreen() {
       testID="launch-screen"
       accessibilityLabel="Gradio is loading"
       exiting={FadeOut.duration(280)}
-      // The logo artwork sits on this off-white in both light and dark appearance.
-      className="items-center justify-center bg-[#fefffe] dark:bg-[#fefffe]"
       style={[StyleSheet.absoluteFill, { zIndex: 100 }]}
     >
+      {/* The logo artwork sits on this off-white in both light and dark appearance. */}
+      <View className="flex-1 items-center justify-center bg-[#fefffe] dark:bg-[#fefffe]">
       <Image
         source={require("../assets/logo.png")}
         contentFit="contain"
         accessibilityLabel="Gradio"
         style={{ width: 220, height: 287 }}
       />
+      </View>
     </Animated.View>
   );
 }
