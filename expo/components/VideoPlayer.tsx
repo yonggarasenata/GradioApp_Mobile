@@ -3,7 +3,7 @@ import { Linking, Pressable, TurboModuleRegistry, View } from "react-native";
 
 import { Icon } from "@/components/gradio";
 import { Text } from "@/components/ui/Text";
-import { toEmbedUrl } from "@/lib/video";
+import { EMBED_ORIGIN, embedPage, toEmbedUrl } from "@/lib/video";
 
 export type VideoPlayerProps = { url: string; title: string };
 
@@ -38,7 +38,22 @@ export function VideoPlayer({ url, title }: VideoPlayerProps) {
   if (!url) body = <VideoFallback url="" message="This lesson has no video yet." />;
   else if (embed) {
     body = webViewModule ? (
-      <webViewModule.WebView source={{ uri: embed }} allowsFullscreenVideo allowsInlineMediaPlayback style={{ flex: 1 }} />
+      <webViewModule.WebView
+        source={{ html: embedPage(embed), baseUrl: EMBED_ORIGIN }}
+        originWhitelist={["*"]}
+        javaScriptEnabled
+        domStorageEnabled
+        allowsFullscreenVideo
+        allowsInlineMediaPlayback
+        mediaPlaybackRequiresUserAction={false}
+        // A tap on "Watch on YouTube" leaves the player, so it opens outside the app instead of inside the small frame.
+        onShouldStartLoadWithRequest={(request) => {
+          if (request.isTopFrame === false || request.url.startsWith(EMBED_ORIGIN) || request.url.startsWith("about:")) return true;
+          void Linking.openURL(request.url);
+          return false;
+        }}
+        style={{ flex: 1 }}
+      />
     ) : (
       <VideoFallback url={url} message="Update the app to play this video here, or open it in your browser." />
     );

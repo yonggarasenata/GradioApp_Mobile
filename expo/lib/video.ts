@@ -8,3 +8,12 @@ export function toEmbedUrl(url: string): string | null {
   if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
   return null;
 }
+
+/** YouTube refuses to play a video that does not say which app is showing it, so the player sits inside a page that carries the app's address. */
+export const EMBED_ORIGIN = "https://app.gradiolearninghub.ntb7wv";
+
+/** The page the phone loads to show an embedded player. */
+export function embedPage(embedUrl: string): string {
+  const src = embedUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;height:100%;background:#000}iframe{display:block;width:100%;height:100%;border:0}</style></head><body><iframe src="${src}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></body></html>`;
+}

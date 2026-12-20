@@ -24,7 +24,7 @@ export function VideoPlayer({ url, title }: VideoPlayerProps) {
       {!url ? (
         <VideoFallback url="" message="This lesson has no video yet." />
       ) : embed ? (
-        <iframe src={embed} title={title} style={fill} allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        <iframe src={embed} title={title} style={fill} referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
       ) : (
         <video src={url} controls playsInline aria-label={title} style={{ ...fill, objectFit: "contain" }} />
       )}
