@@ -2,6 +2,8 @@ import { useEffect, useSyncExternalStore } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 
+import type { Certificate } from "./certificate";
+
 import { subjectPercent, type LevelProgress, type StudyDay } from "./progress";
 
 export type Subject = {
@@ -14,6 +16,7 @@ export type LessonLite = {
   modules: { subject_id: string; level_id: string | null; sort_order: number; is_bonus: boolean };
 };
 export type Overview = {
+  certificates: Certificate[];
   subjects: Subject[];
   enrollments: Enrollment[];
   progress: LevelProgress[];
@@ -37,7 +40,7 @@ export async function fetchSubjects(): Promise<Subject[]> {
 }
 
 async function fetchOverview(): Promise<Overview> {
-  const [subjects, enrollments, progress, ranks, study, done, lessons, activity] = await Promise.all([
+  const [subjects, enrollments, progress, ranks, study, done, lessons, activity, certificates] = await Promise.all([
     fetchSubjects(),
     supabase.from("enrollments").select("subject_id, current_level_no, points, enrolled_at").order("enrolled_at"),
     supabase.rpc("my_progress"),
@@ -49,8 +52,10 @@ async function fetchOverview(): Promise<Overview> {
       .select("id, title, duration_minutes, sort_order, module_id, thumbnail_url, modules!inner(subject_id, level_id, sort_order, is_bonus)")
       .order("sort_order"),
     supabase.from("point_events").select("id, subject_id, source, points, created_at").order("created_at", { ascending: false }).limit(8),
+    supabase.rpc("my_certificates"),
   ]);
   return {
+    certificates: must(certificates) as Certificate[],
     subjects,
     enrollments: must(enrollments) as Enrollment[],
     progress: must(progress) as LevelProgress[],

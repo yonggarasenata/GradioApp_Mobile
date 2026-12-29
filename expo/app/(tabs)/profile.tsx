@@ -14,7 +14,6 @@ import { enrolledSubjects, useOverview } from "@/lib/data";
 import { readable } from "@/lib/layout";
 import { levelName } from "@/lib/progress";
 
-type Grade = "10" | "11" | "12";
 
 export default function ProfileScreen() {
   const { session, profile, theme, setTheme, updateProfile, signOut } = useAuth();
@@ -122,15 +121,8 @@ export default function ProfileScreen() {
             )}
             <View className="gap-stack py-item">
               <Text className="text-[13px] text-muted-foreground">Current grade</Text>
-              <SegmentedControl<Grade>
-                options={[
-                  { label: "Grade 10", value: "10" },
-                  { label: "Grade 11", value: "11" },
-                  { label: "Grade 12", value: "12" },
-                ]}
-                value={String(profile?.grade ?? 10) as Grade}
-                onChange={(g) => void save({ grade: Number(g) }, `Grade set to ${g}`)}
-              />
+              <Text className="text-[17px] text-foreground">Grade {profile?.grade ?? 10}</Text>
+              <Text className="text-[13px] text-muted-foreground">Your registration grade is fixed. Pass each subject's final examination to advance.</Text>
             </View>
           </Surface>
         </View>

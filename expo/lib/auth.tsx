@@ -19,7 +19,7 @@ type AuthValue = {
   theme: ThemeChoice;
   setTheme: (theme: ThemeChoice) => void;
   refreshProfile: () => Promise<void>;
-  updateProfile: (patch: Partial<Omit<Profile, "id">>) => Promise<string | null>;
+  updateProfile: (patch: Partial<Omit<Profile, "id" | "grade">>) => Promise<string | null>;
   signOut: () => Promise<void>;
 };
 

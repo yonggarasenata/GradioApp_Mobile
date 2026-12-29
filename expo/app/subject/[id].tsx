@@ -4,6 +4,7 @@ import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AccentButton, ErrorState, Icon, LevelTrail, LoadingScreen, Pill, ProgressBar, Row, SectionTitle, Surface, Thumb } from "@/components/gradio";
+import { CertificateButton } from "@/components/CertificateButton";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { useAuth } from "@/lib/auth";
@@ -228,6 +229,7 @@ export default function SubjectScreen() {
                 </Text>
               </View>
             )}
+            {overview.data.certificates.filter(cert => cert.level_id === levelProgress?.level_id).map(cert => <CertificateButton key={cert.level_id} certificate={cert} />)}
           </View>
         ) : null}
 

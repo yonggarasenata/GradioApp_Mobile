@@ -2,6 +2,7 @@ import { router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo } from "react";
 import { Pressable, RefreshControl, ScrollView, View } from "react-native";
 
+import { CertificateButton } from "@/components/CertificateButton";
 import { ErrorState, LevelTrail, LoadingScreen, ProgressBar, Row, SectionTitle, Surface, useTabPadding } from "@/components/gradio";
 import { ProgressRing } from "@/components/native";
 import { Text } from "@/components/ui/Text";
@@ -84,8 +85,8 @@ export default function Progress() {
         ) : (
           <View className="gap-item">
             {mine.map((m) => (
+              <View key={m.subject.id}>
               <Pressable
-                key={m.subject.id}
                 accessibilityRole="button"
                 accessibilityLabel={`Open ${m.subject.name}`}
                 onPress={() => router.push({ pathname: "/subject/[id]", params: { id: m.subject.id } })}
@@ -120,6 +121,8 @@ export default function Progress() {
                   </View>
                 </Surface>
               </Pressable>
+              {data.certificates.filter(cert => cert.subject_id === m.subject.id).map(cert => <CertificateButton key={cert.level_id} certificate={cert} showLevel />)}
+              </View>
             ))}
           </View>
         )}

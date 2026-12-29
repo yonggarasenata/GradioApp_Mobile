@@ -1,0 +1,1 @@
+ALTER FUNCTION public.my_certificates() SECURITY INVOKER;

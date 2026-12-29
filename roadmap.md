@@ -9,3 +9,7 @@
 - [x] Phone app: Courses, Progress and Profile pages
 - [x] Website: Admin Dashboard for subjects, levels, modules, lessons, quizzes, exams, settings
 - [x] Checks: tests for progression and points rules, run the app end to end
+
+## Current adjustment
+- [ ] Verify registration grade lock
+- [ ] Add and verify PDF certificates for completed subject levels

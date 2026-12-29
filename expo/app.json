@@ -30,7 +30,8 @@
       "expo-image",
       "expo-font",
       "expo-secure-store",
-      "expo-video"
+      "expo-video",
+      "expo-sharing"
     ],
     "android": {
       "package": "app.gradiolearninghub.ntb7wv",
