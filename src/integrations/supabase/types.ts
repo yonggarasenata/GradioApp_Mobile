@@ -737,6 +737,20 @@ export type Database = {
         Returns: number
       }
       module_visible: { Args: { _module: string }; Returns: boolean }
+      my_certificates: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          certificate_number: string
+          completed_at: string
+          full_name: string
+          level_id: string
+          level_name: string
+          level_no: number
+          score: number
+          subject_id: string
+          subject_name: string
+        }[]
+      }
       my_progress: {
         Args: Record<PropertyKey, never>
         Returns: {
