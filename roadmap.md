@@ -11,5 +11,5 @@
 - [x] Checks: tests for progression and points rules, run the app end to end
 
 ## Current adjustment
-- [ ] Verify registration grade lock
-- [ ] Add and verify PDF certificates for completed subject levels
+- [x] Verify registration grade lock
+- [x] Add and verify PDF certificates for completed subject levels

@@ -33,3 +33,5 @@ use the editor.
 - All learning rules (progression, exam gating, points, bonus unlocks) run in Postgres functions with row-level security on the connected Supabase project, so neither client can bypass them.
 - Answer keys live in an admin-only table; students receive correct answers only in the result of a submit function.
 - `expo/` is the student app and `src/` is the Admin Dashboard website; the admin site talks to Supabase from the browser under admin RLS policies, so its pages gate on the session client-side (`useAdmin`) rather than in `beforeLoad`.
+
+- Certificate metadata comes from the signed-in user’s passed exam records; PDFs use optional native print/share modules so older installed shells show an update message instead of crashing.
