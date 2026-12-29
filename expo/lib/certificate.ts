@@ -11,7 +11,7 @@ export function certificateHtml(c: Certificate, logo: string): string {
   const date = new Date(c.completed_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
   return `<!doctype html><html><head><meta charset="utf-8"><title>Gradio Certificate</title><style>
   @page { size:A4 landscape; margin:0 } * { box-sizing:border-box } body { margin:0; color:#304332; font-family:Georgia,serif; background:#fffef8 }
-  .page { width:297mm; height:209mm; padding:12mm; } .frame { height:100%; border:2px solid #6b764c; padding:8mm 12mm; text-align:center; }
+  .page { width:297mm; height:209mm; padding:12mm; } .frame { height:100%; border:2px solid #6b764c; padding:8mm 12mm; text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center; }
   img { width:58px; height:74px; object-fit:contain } .brand { font:700 16px Arial; letter-spacing:3px; margin:4px 0 16px }
   h1 { font-size:38px; font-weight:normal; margin:12px 0 18px } .caption { font:15px Arial; color:#6b764c } h2 { font-size:36px; margin:16px 0; overflow-wrap:anywhere }
   .course { font-size:25px; margin:14px 0 8px; overflow-wrap:anywhere } .level { font:18px Arial; margin:8px 0 24px } .line { width:100px; height:4px; background:#e8bb49; margin:18px auto }
